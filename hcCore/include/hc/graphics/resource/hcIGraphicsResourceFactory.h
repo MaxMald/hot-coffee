@@ -10,7 +10,7 @@ namespace hc::graphics::resource
   }
 
   /**
-   * @brief Interface for a factory that creates graphics resources.
+   * @brief Interface for a factory that creates graphic resources.
    */
   class IGraphicsResourceFactory
   {

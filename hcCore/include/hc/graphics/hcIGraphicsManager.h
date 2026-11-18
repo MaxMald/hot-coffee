@@ -36,6 +36,11 @@ namespace hc
     class IPrefilteredEnvironmentCubeMapGenerator;
   }
 
+  namespace graphics::resource
+  {
+    class IGraphicsResourceFactory;
+  }
+
   /**
    * @brief Interface for graphics manager classes.
    *
@@ -64,6 +69,12 @@ namespace hc
      * @return The graphics backend type.
      */
     virtual graphicsBackendType::Type getGraphicsBackendType() const = 0;
+
+    /**
+     * @brief Gets the graphics resource factory for creating graphics resources.
+     * @return Reference to the IGraphicsResourceFactory instance.
+     */
+    virtual graphics::resource::IGraphicsResourceFactory& getResourceFactory() = 0;
 
     /**
      * @brief Begins a new rendering frame.

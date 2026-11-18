@@ -41,6 +41,7 @@ namespace hc
     m_equirectangularToCubeMapGenerator(m_dataBlockManager),
     m_diffuseIrradianceCubeMapGenerator(m_dataBlockManager),
     m_prefilteredEnvironmentCubeMapGenerator(m_dataBlockManager),
+    m_graphicsResourceFactory(),
     m_polygonFillType(polygonFillType::Solid)
   {}
 
@@ -104,6 +105,12 @@ namespace hc
   graphicsBackendType::Type OpenGlGraphicsManager::getGraphicsBackendType() const
   {
     return graphicsBackendType::OPENGL;
+  }
+
+  graphics::resource::IGraphicsResourceFactory&
+    OpenGlGraphicsManager::getResourceFactory()
+  {
+    return m_graphicsResourceFactory;
   }
 
   void OpenGlGraphicsManager::beginFrame()

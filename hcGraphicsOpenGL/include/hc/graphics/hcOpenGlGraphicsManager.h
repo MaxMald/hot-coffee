@@ -9,6 +9,7 @@
 #include "hc/graphics/frameRenderer/hcFrameRenderer.h"
 #include "hc/graphics/resource/shader/hcOpenGlShaderManager.h"
 #include "hc/graphics/resource/dataBlock/hcOpenGlDataBlockManager.h"
+#include "hc/graphics/resource/hcOpenGlGraphicsResourceFactory.h"
 #include "hc/graphics/generators/hcOpenGlEquirectangularToCubeMapGenerator.h"
 #include "hc/graphics/generators/hcOpenGlDiffuseIrradianceToCubeMapGenerator.h"
 #include "hc/graphics/generators/hcOpenGlPrefilteredEnvironmentCubeMapGenerator.h"
@@ -37,6 +38,11 @@ namespace hc
      * @copydoc IGraphicsManager::getGraphicsBackendType
      */
     graphicsBackendType::Type getGraphicsBackendType() const override;
+
+    /**
+     * @copydoc IGraphicsManager::getResourceFactory
+     */
+    graphics::resource::IGraphicsResourceFactory& getResourceFactory() override;
 
     /**
      * @copydoc IGraphicsManager::beginFrame
@@ -208,6 +214,7 @@ namespace hc
     graphics::generators::OpenGlEquirectangularToCubeMapGenerator m_equirectangularToCubeMapGenerator;
     graphics::generators::OpenGlDiffuseIrradianceToCubeMapGenerator m_diffuseIrradianceCubeMapGenerator;
     graphics::generators::OpenGlPrefilteredEnvironmentCubeMapGenerator m_prefilteredEnvironmentCubeMapGenerator;
+    graphics::resource::OpenGlGraphicsResourceFactory m_graphicsResourceFactory;
     polygonFillType::Type m_polygonFillType;
 
     /**
